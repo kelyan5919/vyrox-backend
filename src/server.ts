@@ -25,8 +25,9 @@ import { billingAdminRoutes } from './routes/billing_admin.js';
 const app = Fastify({
   logger: true,
   disableRequestLogging: true,
-  // Ne faire confiance aux en-têtes X-Forwarded-* que derrière un proxy explicitement configuré.
-  trustProxy: process.env.TRUST_PROXY === 'true' ? 1 : false,
+  // Refuser les en-têtes X-Forwarded-* tant qu'aucun proxy fiable n'est identifié.
+  // Fastify récent n'accepte plus un nombre de sauts comme valeur de trustProxy.
+  trustProxy: false,
   bodyLimit: 64 * 1024
 });
 
