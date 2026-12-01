@@ -148,6 +148,7 @@ app.get('/health', async () => {
 
 // Routes VYROX
 await app.register(authRoutes);
+await app.register(pcProfileRoutes);
 await app.register(licenseRoutes);
 app.post('/v1/admin/releases/drafts/:id/upload-ticket', async (req, reply) => {
   if (process.env.NODE_ENV === 'production' && !process.env.VYROX_RELEASES_DIR) throw new ApiError(503, 'storage_required', 'Stockage persistant requis.');
