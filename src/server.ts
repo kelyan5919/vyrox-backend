@@ -1,3 +1,4 @@
+import { pcProfileRoutes } from './routes/pc-profile.js';
 import { vyroxReviewsRoutes } from './vyrox-reviews.js';
 import { vyroxReleasesRoutes } from './routes/vyrox_releases.js';
 import { accountSubscriptionRoutes } from './routes/account_subscription.js';
